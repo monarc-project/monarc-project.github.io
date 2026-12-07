@@ -16,21 +16,25 @@ $ poetry install
 You can directly push your changes, but it is preferable to first check locally:
 
 ```bash
-$  # you can also use pipenv shell
 # generation of the static website:
-$ make html
+$ poetry run make html
 # or test with the development server:
-$ make devserver
+$ poetry run make devserver
 ```
+
+Run the build inside Poetry's environment so Pelican can load the declared
+Markdown and Typogrify dependencies. A globally installed `pelican` may use a
+different Python environment. Run `poetry install` first if the environment has
+not been created yet.
 
 In case if `make devserver` command fails, it can be replaced with:
 ```
 # only once:
-$ pip install invoke
-$ invoke build
+$ poetry run python -m pip install invoke
+$ poetry run invoke build
 
 # to start dev server:
-$ invoke serve
+$ poetry run invoke serve
 ```
 
 
