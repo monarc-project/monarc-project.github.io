@@ -1,5 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>MONARC</title><link href="https://www.monarc.lu/" rel="alternate"/><link href="https://www.monarc.lu/feeds/all.atom.xml" rel="self"/><id>https://www.monarc.lu/</id><updated>2026-10-23T00:00:00+02:00</updated><entry><title>PHP runtime security notice for MONARC deployments</title><link href="https://www.monarc.lu/news/2026/10/23/php-runtime-security-notice/" rel="alternate"/><published>2026-10-23T00:00:00+02:00</published><updated>2026-10-23T00:00:00+02:00</updated><author><name>Luxembourg House of Cybersecurity</name></author><id>tag:www.monarc.lu,2026-10-23:/news/2026/10/23/php-runtime-security-notice/</id><summary type="html">&lt;p&gt;Update affected &lt;span class="caps"&gt;PHP&lt;/span&gt; web runtimes for &lt;span class="caps"&gt;CVE&lt;/span&gt;-2026-109618 and &lt;span class="caps"&gt;CVE&lt;/span&gt;-2026-109619.&lt;/p&gt;</summary><content type="html">&lt;p&gt;The reported vulnerabilities affect the &lt;span class="caps"&gt;PHP&lt;/span&gt; runtime, not the &lt;span class="caps"&gt;MONARC&lt;/span&gt; application
+<feed xmlns="http://www.w3.org/2005/Atom"><title>MONARC</title><link href="https://www.monarc.lu/" rel="alternate"/><link href="https://www.monarc.lu/feeds/all.atom.xml" rel="self"/><id>https://www.monarc.lu/</id><updated>2026-12-04T00:00:00+01:00</updated><entry><title>MONARC 2.14.3 released</title><link href="https://www.monarc.lu/news/2026/12/04/monarc-2143-released/" rel="alternate"/><published>2026-12-04T00:00:00+01:00</published><updated>2026-12-04T00:00:00+01:00</updated><author><name>Luxembourg House of Cybersecurity</name></author><id>tag:www.monarc.lu,2026-12-04:/news/2026/12/04/monarc-2143-released/</id><summary type="html">&lt;p&gt;Release 2.14.3 of &lt;span class="caps"&gt;MONARC&lt;/span&gt; with &lt;span class="caps"&gt;PHP&lt;/span&gt; 8.4 support and deployment using Docker&amp;nbsp;images&lt;/p&gt;</summary><content type="html">&lt;p&gt;Version 2.14.3 introduces &lt;span class="caps"&gt;PHP&lt;/span&gt; 8.4 support and deployment using prebuilt Docker images for FrontOffice and BackOffice. The accompanying ansible-ubuntu v1.0.1 release supports both native installations and container&amp;nbsp;deployments.&lt;/p&gt;
+&lt;h3 id="new"&gt;New&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/monarc-project/MonarcAppFO/issues/599"&gt;Support for &lt;span class="caps"&gt;PHP&lt;/span&gt; 8.4&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Deployment using Docker images for FrontOffice and BackOffice, using application images published to the GitHub Container Registry (&lt;span class="caps"&gt;GHCR&lt;/span&gt;).&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;publicHost&lt;/code&gt; parameter is now mandatory in the application&amp;nbsp;configuration.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="documentation"&gt;Documentation&lt;/h2&gt;
+&lt;p&gt;The &lt;a href="/documentation/user-guide/"&gt;User guide &lt;span class="caps"&gt;HTML&lt;/span&gt;&lt;/a&gt; and &lt;a href="/assets/files/guides/user-guide.pdf"&gt;&lt;span class="caps"&gt;PDF&lt;/span&gt;&lt;/a&gt; describe the application features. Installation and update instructions are available in the &lt;a href="https://monarc.lu/documentation/technical-guide/"&gt;technical guide&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id="updating"&gt;Updating&lt;/h2&gt;
+&lt;p&gt;Follow the standard &lt;a href="https://monarc.lu/documentation/technical-guide/#monarc-update"&gt;&lt;span class="caps"&gt;MONARC&lt;/span&gt; update guide&lt;/a&gt;.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;Important:&lt;/strong&gt; FrontOffice and BackOffice require &lt;strong&gt;&lt;span class="caps"&gt;PHP&lt;/span&gt; 8.4.28 or later within the 8.4 series&lt;/strong&gt;. For native installations, ensure that both the &lt;span class="caps"&gt;CLI&lt;/span&gt; interpreter and the &lt;span class="caps"&gt;PHP&lt;/span&gt; runtime serving web requests use the required version. For linked &lt;span class="caps"&gt;FO&lt;/span&gt;/&lt;span class="caps"&gt;BO&lt;/span&gt; installations, update BackOffice to &lt;strong&gt;v2.14.3&lt;/strong&gt; together with&amp;nbsp;FrontOffice.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id="application-configuration"&gt;Application&amp;nbsp;configuration&lt;/h3&gt;
+&lt;p&gt;Set &lt;code&gt;publicHost&lt;/code&gt; to the application&amp;#8217;s complete public base &lt;span class="caps"&gt;URL&lt;/span&gt;, including any installation path. It is used to generate absolute links, including password reset links. For example, a BackOffice served&amp;nbsp;under &lt;code&gt;/bo/&lt;/code&gt; needs:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="x"&gt;&amp;#39;publicHost&amp;#39; =&amp;gt; &amp;#39;https://monarc.example.org/bo&amp;#39;,&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;The updated Ansible templates generate this setting from the deployment&amp;nbsp;configuration.&lt;/p&gt;
+&lt;h3 id="ansible-deployment"&gt;Ansible&amp;nbsp;deployment&lt;/h3&gt;
+&lt;p&gt;Update &lt;a href="https://github.com/monarc-project/ansible-ubuntu/releases/tag/v1.0.1" target="_blank"&gt;ansible-ubuntu to v1.0.1&lt;/a&gt; before deploying this release. It&amp;nbsp;includes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Installation of &lt;span class="caps"&gt;PHP&lt;/span&gt; 8.4 and the required &lt;span class="caps"&gt;PHP&lt;/span&gt; extensions for native&amp;nbsp;deployments.&lt;/li&gt;
+&lt;li&gt;Updated application configuration templates, including the&amp;nbsp;required &lt;code&gt;publicHost&lt;/code&gt; setting.&lt;/li&gt;
+&lt;li&gt;Deployment of &lt;strong&gt;both FrontOffice and BackOffice as Docker containers&lt;/strong&gt;, using prebuilt &lt;span class="caps"&gt;GHCR&lt;/span&gt; application images and dedicated Ansible playbooks. See the &lt;a href="https://github.com/monarc-project/ansible-ubuntu/blob/v1.0.1/ghcr/README.md" target="_blank"&gt;&lt;span class="caps"&gt;GHCR&lt;/span&gt; deployment guide&lt;/a&gt; for setup and deployment&amp;nbsp;instructions.&lt;/li&gt;
+&lt;li&gt;An optional static maintenance page on the reverse proxy during native application&amp;nbsp;deployments.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For native deployments using the existing cron wrapper, enable maintenance for an individual run from&amp;nbsp;the &lt;code&gt;playbook&lt;/code&gt; directory:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;./cronjob.sh&lt;span class="w"&gt; &lt;/span&gt;-e&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;monarc_maintenance&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nb"&gt;true&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Maintenance is disabled by default. When enabled, the reverse proxy serves the maintenance page during deployment, and the wrapper restores normal routing afterwards, including when Ansible reports a deployment&amp;nbsp;failure.&lt;/p&gt;
+&lt;p&gt;More details are available in the &lt;a href="https://github.com/monarc-project/MonarcAppFO/releases/tag/v2.14.3" target="_blank"&gt;FrontOffice v2.14.3 release notes&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id="local-installation-docker-application"&gt;Local installation (Docker +&amp;nbsp;application)&lt;/h2&gt;
+&lt;p&gt;&lt;span class="caps"&gt;MONARC&lt;/span&gt; FrontOffice can also be installed locally using Docker and the application utility for configuring and updating the&amp;nbsp;tool.&lt;/p&gt;
+&lt;p&gt;To install the&amp;nbsp;application:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Install Docker on your&amp;nbsp;system.&lt;/li&gt;
+&lt;li&gt;Download the appropriate application package for your operating system from &lt;a href="https://vm.monarc.lu/apps/" target="_blank"&gt;the application downloads&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Follow the setup instructions included with the&amp;nbsp;package.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For detailed installation steps, refer to the &lt;a href="https://monarc.lu/documentation/technical-guide/#end-user-app"&gt;local application documentation&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id="monarc-backoffice-application"&gt;&lt;span class="caps"&gt;MONARC&lt;/span&gt; BackOffice&amp;nbsp;application&lt;/h2&gt;
+&lt;p&gt;BackOffice &lt;strong&gt;v2.14.3&lt;/strong&gt; is available alongside this FrontOffice release, with &lt;span class="caps"&gt;PHP&lt;/span&gt; 8.4 support, deployment using Docker images and the&amp;nbsp;required &lt;code&gt;publicHost&lt;/code&gt; configuration. See the &lt;a href="https://github.com/monarc-project/MonarcAppBO/releases/tag/v2.14.3" target="_blank"&gt;BackOffice v2.14.3 release notes&lt;/a&gt; for&amp;nbsp;details.&lt;/p&gt;</content><category term="monarc"/><category term="monarc"/><category term="new-release"/></entry><entry><title>PHP runtime security notice for MONARC deployments</title><link href="https://www.monarc.lu/news/2026/10/23/php-runtime-security-notice/" rel="alternate"/><published>2026-10-23T00:00:00+02:00</published><updated>2026-10-23T00:00:00+02:00</updated><author><name>Luxembourg House of Cybersecurity</name></author><id>tag:www.monarc.lu,2026-10-23:/news/2026/10/23/php-runtime-security-notice/</id><summary type="html">&lt;p&gt;Update affected &lt;span class="caps"&gt;PHP&lt;/span&gt; web runtimes for &lt;span class="caps"&gt;CVE&lt;/span&gt;-2026-109618 and &lt;span class="caps"&gt;CVE&lt;/span&gt;-2026-109619.&lt;/p&gt;</summary><content type="html">&lt;p&gt;The reported vulnerabilities affect the &lt;span class="caps"&gt;PHP&lt;/span&gt; runtime, not the &lt;span class="caps"&gt;MONARC&lt;/span&gt; application
 code itself. However, &lt;span class="caps"&gt;MONARC&lt;/span&gt; installations using an affected &lt;span class="caps"&gt;PHP&lt;/span&gt; version to
 serve web requests may be&amp;nbsp;exposed.&lt;/p&gt;
 &lt;p&gt;Please apply your operating system or vendor security update for
